@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#235ce6">
+  <title>Bluebook · Ôn tập KTCT Mác – Lênin · Chương I</title>
+  <style>
+    /* ===================== BIẾN MÀU & CƠ BẢN ===================== */
+    :root {
+      --bluebook: #235ce6;
+      --bluebook-dark: #1a47b8;
+      --bluebook-light: #eef3ff;
+      --bluebook-border: #c7d7fe;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+      --rose: #e11d48;
+      --rose-dark: #be123c;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #9f1239;
+      --amber: #f59e0b;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Hiệu ứng chuyển câu mượt */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-question {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    /* Đường nét đứt trang trí kiểu Bluebook */
+    .bluebook-dashed-rule {
+      background-image: linear-gradient(to right, #94a3b8 50%, rgba(255, 255, 255, 0) 0%);
+      background-position: bottom;
+      background-size: 16px 2px;
+      background-repeat: repeat-x;
+      height: 2px;
+      opacity: 0.45;
+      margin: 20px 0;
+    }
+
+    /* ===================== HEADER CỐ ĐỊNH ===================== */
+    #app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #btn-home {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bluebook);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease;
+    }
+
+    #btn-home:hover .logo-badge {
+      background: var(--bluebook-dark);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #header-center {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .timer-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--bluebook);
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bluebook-light);
+      color: var(--bluebook);
+      border: 1px solid var(--bluebook-border);
+      white-space: nowrap;
+    }
+
+    #header-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #progress-wrapper {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--bluebook);
+      transition: width 0.3s ease;
+    }
+
+    /* ===================== LAYOUT CHÍNH ===================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===================== NÚT BẤM ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--bluebook);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--bluebook-dark); }
+
+    .btn-dark {
+      background: var(--text-strong);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #334155;
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+
+    .btn-danger {
+      background: var(--rose);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--rose-dark); }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* ===================== MÀN HÌNH 1: BẮT ĐẦU ===================== */
+    #screen-start {
+      margin: auto 0;
+      padding: 12px 0;
+    }
+
+    .start-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .start-hero {
+      background: var(--bluebook);
+      color: #ffffff;
+      padding: 32px 28px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .start-hero h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .start-hero p {
+      margin: 10px 0 0;
+      color: #dbeafe;
+      font-size: 14.5px;
+      max-width: 620px;
+    }
+
+    .start-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Banner tiếp tục bài làm dở */
+    #resume-banner {
+      background: var(--bluebook-light);
+      border: 1px solid var(--bluebook-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .resume-info {
+      font-size: 13.5px;
+      color: #1e3a8a;
+    }
+    .resume-info strong {
+      display: block;
+      font-size: 14px;
+      color: #172554;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mode-card.active {
+      border-color: var(--bluebook);
+      background: #f4f7ff;
+    }
+
+    .mode-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .mode-card-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--text-strong);
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-card.active .check-dot {
+      border-color: var(--bluebook);
+      background: var(--bluebook);
+    }
+
+    .check-dot svg {
+      width: 12px;
+      height: 12px;
+      color: #ffffff;
+      display: none;
+    }
+
+    .mode-card.active .check-dot svg {
+      display: block;
+    }
+
+    .mode-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .options-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bluebook);
+      cursor: pointer;
+    }
+
+    .start-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #334155;
+    }
+
+    /* ===================== MÀN HÌNH 2: LÀM BÀI ===================== */
+    #screen-quiz {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-status {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    #question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      padding: 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #question-number {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--text-strong);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .status-pill.correct { color: var(--emerald); }
+    .status-pill.wrong { color: var(--rose); }
+    .status-pill.selected { color: var(--bluebook); }
+
+    #btn-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    #btn-flag:hover { background: #f8fafc; }
+    #btn-flag.flagged {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-weight: 600;
+    }
+    #btn-flag svg { width: 15px; height: 15px; }
+
+    .q-body {
+      padding: 20px 0 18px;
+    }
+
+    #question-text {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1.55;
+    }
+
+    #options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(35, 92, 230, 0.55);
+      background: #f5f8ff;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid var(--border-strong);
+      background: #f8fafc;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .option-icon {
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--bluebook);
+      background: var(--bluebook-light);
+      box-shadow: 0 0 0 1px var(--bluebook);
+    }
+    .option-btn.selected .option-letter {
+      border-color: var(--bluebook);
+      background: var(--bluebook);
+      color: #ffffff;
+    }
+    .option-btn.selected .option-text {
+      color: var(--text-strong);
+      font-weight: 500;
+    }
+
+    .option-btn.correct {
+      border-color: #10b981;
+      background: var(--emerald-bg);
+    }
+    .option-btn.correct .option-letter {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .option-btn.correct .option-text {
+      color: #022c22;
+      font-weight: 500;
+    }
+    .option-btn.correct .option-icon { color: var(--emerald); }
+
+    .option-btn.wrong {
+      border-color: #f43f5e;
+      background: var(--rose-bg);
+    }
+    .option-btn.wrong .option-letter {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: #ffffff;
+    }
+    .option-btn.wrong .option-text {
+      color: #4c0519;
+      font-weight: 500;
+    }
+    .option-btn.wrong .option-icon { color: var(--rose); }
+
+    .option-btn.dimmed {
+      opacity: 0.72;
+    }
+
+    #explanation-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    #explanation-box.is-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+    #explanation-box.is-wrong {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    #explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #explanation-box.is-correct #explanation-title { color: var(--emerald-text); }
+    #explanation-box.is-wrong #explanation-title { color: var(--rose-text); }
+
+    #explanation-text {
+      margin: 0;
+      color: #334155;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-footer svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ===================== MÀN HÌNH 3: TỔNG KẾT ĐIỂM ===================== */
+    #screen-result {
+      padding: 8px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      padding: 26px 28px;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .result-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .score-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 9999px;
+      background: var(--bluebook-light);
+      border: 4px solid var(--bluebook);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #result-percent {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--bluebook);
+      line-height: 1.1;
+    }
+
+    .score-ring small {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .result-left h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--text-strong);
+    }
+
+    .score10-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bluebook-light);
+      border: 1px solid var(--bluebook-border);
+      color: var(--bluebook-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    #result-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    #result-time-row {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-box.correct { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .stat-box.wrong { background: var(--rose-bg); border-color: var(--rose-border); }
+    .stat-box.skip { background: #f1f5f9; border-color: var(--border); }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .stat-box.correct .stat-num { color: #047857; }
+    .stat-box.wrong .stat-num { color: #be123c; }
+    .stat-box.skip .stat-num { color: #334155; }
+
+    .stat-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Danh sách xem lại chi tiết */
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .review-header {
+      padding: 16px 22px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-header h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-strong);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .review-filter {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .review-filter:hover { background: #f1f5f9; }
+    .review-filter.active {
+      background: var(--bluebook);
+      border-color: var(--bluebook);
+      color: #ffffff;
+    }
+
+    .review-item {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .review-item:last-child { border-bottom: none; }
+
+    .review-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-q {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text-strong);
+      line-height: 1.5;
+    }
+
+    .review-q span {
+      color: var(--bluebook);
+      margin-right: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .badge.skip { background: #f1f5f9; color: #475569; }
+    .badge.correct { background: #d1fae5; color: #047857; }
+    .badge.wrong { background: #ffe4e6; color: #be123c; }
+
+    .review-ans {
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ans-wrong { color: var(--rose-text); }
+    .ans-correct { color: var(--emerald-text); }
+
+    .review-exp {
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 13px;
+      line-height: 1.5;
+    }
+
+    /* ===================== MODALS ===================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-xl);
+      width: 100%;
+      max-width: 540px;
+      overflow: hidden;
+    }
+
+    .modal-panel.small {
+      max-width: 430px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-strong);
+    }
+
+    .modal-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .icon-close {
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+    }
+    .icon-close:hover { background: #f1f5f9; color: var(--text-strong); }
+    .icon-close svg { width: 20px; height: 20px; }
+
+    .legend {
+      padding: 10px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch.empty { background: #ffffff; border: 1px solid var(--border-strong); }
+    .swatch.done { background: var(--bluebook); }
+    .swatch.correct { background: #10b981; }
+    .swatch.wrong { background: #f43f5e; }
+    .swatch.flag { background: #fbbf24; }
+
+    .palette-scroll {
+      padding: 18px 20px;
+      max-height: 56vh;
+      overflow-y: auto;
+    }
+
+    #palette-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pal-btn {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--bluebook); }
+    .pal-btn.done { background: var(--bluebook); border-color: var(--bluebook); color: #ffffff; }
+    .pal-btn.correct { background: #10b981; border-color: var(--emerald); color: #ffffff; }
+    .pal-btn.wrong { background: #f43f5e; border-color: var(--rose); color: #ffffff; }
+    .pal-btn.flag { background: #fbbf24; border-color: var(--amber); color: var(--text-strong); }
+    .pal-btn.current {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 2px;
+    }
+
+    .pal-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #fde047;
+    }
+
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #palette-summary {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .confirm-title {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-strong);
+    }
+
+    .confirm-desc {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 640px) {
+      .header-inner { height: 58px; }
+      #header-center { display: none !important; }
+      .mobile-status { display: flex; }
+      .start-hero { padding: 24px 20px; }
+      .start-hero h1 { font-size: 21px; }
+      .start-body { padding: 20px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      #question-card { padding: 20px 16px; }
+      #question-text { font-size: 16px; }
+      .option-text { font-size: 14px; }
+      .result-card { padding: 20px 16px; }
+      .stat-grid { width: 100%; }
+      #palette-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .hide-sm { display: none; }
+      .show-sm { display: inline; }
+      #btn-start { width: 100%; }
+    }
+    @media (min-width: 641px) {
+      .show-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER CỐ ĐỊNH ===================== -->
+  <header id="app-header">
+    <div class="header-inner">
+      <button id="btn-home" type="button" title="Về màn hình chính">
+        <span class="logo-badge" aria-hidden="true">BB</span>
+        <div>
+          <div class="brand-title">Bluebook · KTCT Mác – Lênin</div>
+          <div id="brand-sub" class="brand-sub">Chương I · 34 câu trắc nghiệm</div>
+        </div>
+      </button>
+
+      <div id="header-center">
+        <div id="timer-display" class="timer-pill hidden tabular-nums">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+          </svg>
+          <span id="timer-text">00:00</span>
+        </div>
+        <span id="mode-badge" class="mode-badge">Chế độ: Luyện tập</span>
+      </div>
+
+      <div id="header-actions">
+        <button id="btn-submit-top" type="button" class="btn btn-primary btn-sm">Nộp bài</button>
+      </div>
+    </div>
+
+    <div id="progress-wrapper" class="hidden">
+      <div id="progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- ===================== NỘI DUNG CHÍNH ===================== -->
+  <main>
+
+    <!-- ---------- MÀN HÌNH 1: BẮT ĐẦU ---------- -->
+    <section id="screen-start">
+      <div class="start-card">
+        <div class="start-hero">
+          <div class="hero-tag">Học phần: Kinh tế chính trị Mác – Lênin</div>
+          <h1>Bluebook · Ôn tập KTCT Mác – Lênin · Chương I</h1>
+          <p id="start-desc">Bộ 34 câu hỏi trắc nghiệm bám sát giáo trình Chương I. Chọn chế độ học phù hợp và bắt đầu làm bài ngay.</p>
+        </div>
+
+        <div class="start-body">
+          <!-- Hộp khôi phục bài làm dở nếu có trong localStorage -->
+          <div id="resume-banner" class="hidden">
+            <div class="resume-info">
+              <strong id="resume-title">Phát hiện bài làm đang dở (đã làm 0/34 câu)</strong>
+              <span id="resume-meta">Chế độ: Luyện tập · Đang ở câu 1</span>
+            </div>
+            <div class="resume-actions">
+              <button id="btn-resume" type="button" class="btn btn-primary btn-sm">Tiếp tục làm bài</button>
+              <button id="btn-discard-save" type="button" class="btn btn-outline btn-sm">Xóa bản lưu</button>
+            </div>
+          </div>
+
+          <!-- 2 thẻ chọn chế độ -->
+          <div class="mode-grid">
+            <button type="button" data-mode="practice" class="mode-card active">
+              <div class="mode-card-top">
+                <span class="mode-card-title">Chế độ Luyện tập</span>
+                <span class="check-dot">
+                  <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </span>
+              </div>
+              <p>Chọn đáp án biết đúng/sai ngay lập tức và xem giải thích ngắn gọn 1–2 câu cho từng câu hỏi.</p>
+            </button>
+
+            <button type="button" data-mode="exam" class="mode-card">
+              <div class="mode-card-top">
+                <span class="mode-card-title">Chế độ Thi thử</span>
+                <span class="check-dot">
+                  <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </span>
+              </div>
+              <p>Ẩn đáp án cho đến khi nộp bài, có đồng hồ bấm giờ và nút “Đánh dấu xem lại” giống thi thật.</p>
+            </button>
+          </div>
+
+          <!-- Hộp tùy chọn checkbox -->
+          <div class="options-bar">
+            <div class="options-row">
+              <label class="check-label">
+                <input id="opt-shuffle-q" type="checkbox">
+                <span>Xáo trộn thứ tự câu hỏi</span>
+              </label>
+              <label class="check-label">
+                <input id="opt-shuffle-a" type="checkbox" checked>
+                <span>Xáo trộn đáp án A, B, C, D</span>
+              </label>
+            </div>
+            <label class="check-label">
+              <input id="opt-dedupe" type="checkbox">
+              <span>Ẩn 2 câu trùng lặp theo đề gốc (còn 32 câu duy nhất)</span>
+            </label>
+          </div>
+
+          <!-- Ghi chú phím tắt & Nút Bắt đầu -->
+          <div class="start-footer">
+            <div class="shortcut-hint">
+              Phím tắt: <kbd>←</kbd> / <kbd>→</kbd> chuyển câu, <kbd>1–4</kbd> hoặc <kbd>A–D</kbd> chọn đáp án, <kbd>F</kbd> đánh dấu xem lại.
+            </div>
+            <button id="btn-start" type="button" class="btn btn-primary">Bắt đầu làm bài</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MÀN HÌNH 2: LÀM BÀI ---------- -->
+    <section id="screen-quiz" class="hidden">
+      <div class="mobile-status">
+        <span id="mode-badge-mobile" class="mode-badge">Chế độ: Luyện tập</span>
+        <div id="timer-display-mobile" class="timer-pill hidden tabular-nums">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+          </svg>
+          <span id="timer-text-mobile">00:00</span>
+        </div>
+      </div>
+
+      <div id="question-card" class="animate-question">
+        <div class="q-header">
+          <div class="q-meta">
+            <span id="question-number" class="tabular-nums">Câu 1 / 34</span>
+            <span id="question-status-pill" class="status-pill">Chưa trả lời</span>
+          </div>
+
+          <button id="btn-flag" type="button">
+            <svg id="flag-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h11l-1.5 4L15 12H4"></path>
+            </svg>
+            <span id="flag-text">Đánh dấu xem lại</span>
+          </button>
+        </div>
+
+        <div class="q-body">
+          <h2 id="question-text">Đang tải câu hỏi...</h2>
+        </div>
+
+        <div id="options-list"></div>
+
+        <div id="explanation-box" class="hidden">
+          <div id="explanation-title"></div>
+          <p id="explanation-text"></p>
+        </div>
+      </div>
+
+      <div class="bluebook-dashed-rule"></div>
+
+      <div class="quiz-footer">
+        <button id="btn-prev" type="button" class="btn btn-outline">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span class="hide-sm">Câu trước</span>
+          <span class="show-sm">Trước</span>
+        </button>
+
+        <button id="btn-open-palette" type="button" class="btn btn-dark">
+          <span id="palette-btn-label" class="tabular-nums">Câu 1 / 34</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="opacity:0.85;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+          </svg>
+        </button>
+
+        <button id="btn-next" type="button" class="btn btn-primary">
+          <span class="hide-sm">Câu tiếp</span>
+          <span class="show-sm">Tiếp</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- MÀN HÌNH 3: TỔNG KẾT ĐIỂM ---------- -->
+    <section id="screen-result" class="hidden">
+      <div class="result-card">
+        <div class="result-top">
+          <div class="result-left">
+            <div class="score-ring">
+              <span id="result-percent" class="tabular-nums">0%</span>
+              <small>Chính xác</small>
+            </div>
+            <div>
+              <h2>Kết quả bài làm</h2>
+              <div class="score10-pill tabular-nums">
+                <span>Điểm thang 10:</span>
+                <span id="result-score10">0.00 / 10</span>
+              </div>
+              <p id="result-subtitle">Hoàn thành ôn tập Chương I</p>
+              <div id="result-time-row" class="hidden">
+                Thời gian làm bài: <strong id="result-time" class="tabular-nums">00:00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box correct">
+              <div id="result-correct" class="stat-num tabular-nums">0</div>
+              <div class="stat-lbl">Câu đúng</div>
+            </div>
+            <div class="stat-box wrong">
+              <div id="result-wrong" class="stat-num tabular-nums">0</div>
+              <div class="stat-lbl">Câu sai</div>
+            </div>
+            <div class="stat-box skip">
+              <div id="result-skip" class="stat-num tabular-nums">0</div>
+              <div class="stat-lbl">Bỏ qua</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-retry-wrong" type="button" class="btn btn-danger hidden">Làm lại câu sai</button>
+          <button id="btn-retry-all" type="button" class="btn btn-primary">Làm lại toàn bộ</button>
+          <button id="btn-back-home" type="button" class="btn btn-outline">Đổi chế độ / Xáo trộn</button>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <h3>Danh sách xem lại chi tiết</h3>
+          <div class="filter-group">
+            <button type="button" data-filter="all" class="review-filter active">Tất cả</button>
+            <button type="button" data-filter="wrong" class="review-filter">Sai / Bỏ qua</button>
+            <button type="button" data-filter="correct" class="review-filter">Đúng</button>
+          </div>
+        </div>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== MODAL 1: BẢNG ĐIỀU HƯỚNG CÂU HỎI ===================== -->
+  <div id="palette-modal" class="modal-backdrop hidden">
+    <div class="modal-panel animate-question">
+      <div class="modal-head">
+        <div>
+          <h3>Bảng điều hướng câu hỏi</h3>
+          <p>Bấm vào số câu để chuyển nhanh</p>
+        </div>
+        <button id="btn-close-palette" type="button" class="icon-close" aria-label="Đóng">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="swatch empty"></span>Chưa làm</span>
+        <span class="legend-item"><span class="swatch done"></span>Đã làm</span>
+        <span class="legend-item"><span class="swatch correct"></span>Đúng</span>
+        <span class="legend-item"><span class="swatch wrong"></span>Sai</span>
+        <span class="legend-item"><span class="swatch flag"></span>Đánh dấu</span>
+      </div>
+
+      <div class="palette-scroll">
+        <div id="palette-grid"></div>
+      </div>
+
+      <div class="modal-foot">
+        <span id="palette-summary">Đã làm: 0 / 34 câu · Đánh dấu: 0</span>
+        <button id="btn-submit-palette" type="button" class="btn btn-primary btn-sm">Nộp bài & Xem điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL 2: XÁC NHẬN TÙY CHỈNH ===================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-panel small animate-question">
+      <h3 id="confirm-title" class="confirm-title">Xác nhận nộp bài?</h3>
+      <p id="confirm-desc" class="confirm-desc"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" type="button" class="btn btn-outline btn-sm">Quay lại</button>
+        <button id="confirm-ok" type="button" class="btn btn-primary btn-sm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DỮ LIỆU & LOGIC JAVASCRIPT ===================== -->
+  <script>
+    /**
+     * DỮ LIỆU 34 CÂU HỎI CHƯƠNG I - KINH TẾ CHÍNH TRỊ MÁC – LÊNIN
+     * Đánh dấu isDuplicate: true cho câu 9 (trùng câu 6) và câu 24 (trùng câu 22)
+     */
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        q: "Tác phẩm chuyên luận về Kinh tế chính trị của tác giả nào?",
+        answer: "Antoine de Montchrétien",
+        distractors: ["William Petty", "Adam Smith", "David Ricardo"],
+        explanation: "Antoine de Montchrétien là nhà kinh tế học người Pháp đã viết tác phẩm “Chuyên luận về kinh tế chính trị”, đặt nền móng cho tên gọi của môn học này."
+      },
+      {
+        id: 2,
+        q: "Thuật ngữ “kinh tế chính trị” lần đầu tiên xuất hiện vào năm nào?",
+        answer: "1615",
+        distractors: ["1610", "1776", "1867"],
+        explanation: "Thuật ngữ “kinh tế chính trị” xuất hiện lần đầu tiên vào năm 1615 trong tác phẩm Chuyên luận về kinh tế chính trị của A. de Montchrétien."
+      },
+      {
+        id: 3,
+        q: "Kinh tế chính trị Mác ra đời kế thừa trực tiếp từ...",
+        answer: "Kinh tế chính trị cổ điển Anh",
+        distractors: ["Chủ nghĩa trọng thương", "Chủ nghĩa trọng nông", "Triết học cổ điển Đức"],
+        explanation: "C. Mác đã kế thừa trực tiếp những thành tựu lý luận khoa học của kinh tế chính trị tư sản cổ điển Anh (tiêu biểu là W. Petty, A. Smith, D. Ricardo)."
+      },
+      {
+        id: 4,
+        q: "Kinh tế chính trị chính thức trở thành một môn khoa học vào thời gian nào?",
+        answer: "Thế kỷ 18",
+        distractors: ["Thế kỷ 15", "Thế kỷ 17", "Thế kỷ 19"],
+        explanation: "Đến thế kỷ XVIII, với sự xuất hiện của các lý luận hệ thống của Adam Smith và kinh tế chính trị cổ điển Anh, kinh tế chính trị chính thức trở thành một môn khoa học."
+      },
+      {
+        id: 5,
+        q: "Trường phái nào được ghi nhận là hệ thống lý luận kinh tế chính trị bước đầu nghiên cứu về nền sản xuất tư bản chủ nghĩa?",
+        answer: "Chủ nghĩa trọng thương",
+        distractors: ["Chủ nghĩa trọng nông", "Kinh tế chính trị cổ điển Anh", "Kinh tế chính trị Mác - Lênin"],
+        explanation: "Chủ nghĩa trọng thương (thế kỷ XV–XVII) là hệ thống lý luận kinh tế chính trị đầu tiên bước đầu nghiên cứu về nền sản xuất tư bản chủ nghĩa."
+      },
+      {
+        id: 6,
+        q: "Chủ nghĩa trọng thương đặc biệt coi trọng vai trò hoạt động trong lĩnh vực nào?",
+        answer: "Lưu thông",
+        distractors: ["Sản xuất", "Nông nghiệp", "Phân phối"],
+        explanation: "Chủ nghĩa trọng thương đặt trọng tâm nghiên cứu vào lĩnh vực lưu thông và coi tiền tệ (vàng, bạc) là biểu hiện duy nhất của của cải."
+      },
+      {
+        id: 7,
+        q: "Chủ nghĩa trọng thương ra đời ở thời kỳ nào?",
+        answer: "Tích lũy nguyên thủy tư bản chủ nghĩa",
+        distractors: ["Cách mạng công nghiệp lần thứ nhất", "Chủ nghĩa tư bản độc quyền", "Chủ nghĩa tư bản tự do cạnh tranh"],
+        explanation: "Chủ nghĩa trọng thương hình thành trong thời kỳ tích lũy nguyên thủy tư bản chủ nghĩa (từ giữa thế kỷ XV đến giữa thế kỷ XVII)."
+      },
+      {
+        id: 8,
+        q: "Ý nghĩa của tư tưởng kinh tế của chủ nghĩa trọng thương là gì?",
+        answer: "Chưa phát hiện quy luật kinh tế",
+        distractors: ["Đã phát hiện đầy đủ quy luật giá trị", "Giải thích đúng bản chất giá trị thặng dư", "Coi nông nghiệp là nguồn gốc duy nhất của của cải"],
+        explanation: "Theo đáp án bộ đề gốc, do chỉ dừng lại ở bề ngoài của lĩnh vực lưu thông nên chủ nghĩa trọng thương chưa phát hiện ra các quy luật kinh tế."
+      },
+      {
+        id: 9,
+        isDuplicate: true,
+        q: "Chủ nghĩa trọng thương đặc biệt coi trọng vai trò hoạt động trong lĩnh vực nào?",
+        answer: "Lưu thông",
+        distractors: ["Sản xuất", "Nông nghiệp", "Công nghiệp"],
+        explanation: "Câu này trùng nội dung với câu 6 trong bộ đề gốc: chủ nghĩa trọng thương coi lưu thông là lĩnh vực trọng tâm."
+      },
+      {
+        id: 10,
+        q: "Chủ nghĩa trọng thương lý giải nguồn gốc của lợi nhuận được tạo ra từ đâu?",
+        answer: "Thương nghiệp",
+        distractors: ["Sản xuất công nghiệp", "Sản xuất nông nghiệp", "Bóc lột sức lao động"],
+        explanation: "Các nhà trọng thương cho rằng lợi nhuận sinh ra từ hoạt động thương nghiệp, thông qua việc mua rẻ bán đắt (đặc biệt là ngoại thương)."
+      },
+      {
+        id: 11,
+        q: "Chủ nghĩa trọng nông là hệ thống lý luận kinh tế đi sâu vào nghiên cứu và phân tích để rút ra lý luận kinh tế từ lĩnh vực nào?",
+        answer: "Nông nghiệp",
+        distractors: ["Lưu thông", "Thương nghiệp", "Công nghiệp nặng"],
+        explanation: "Chủ nghĩa trọng nông hướng sự nghiên cứu vào lĩnh vực sản xuất nông nghiệp và cho rằng chỉ có nông nghiệp mới tạo ra của cải thực sự."
+      },
+      {
+        id: 12,
+        q: "Kinh tế chính trị tư sản cổ điển Anh hình thành và phát triển vào thời gian nào?",
+        answer: "Cuối thế kỷ 18 đến nửa đầu thế kỷ 19",
+        distractors: ["Thế kỷ 15 đến thế kỷ 17", "Cuối thế kỷ 17 đến nửa đầu thế kỷ 18", "Từ giữa thế kỷ 19 đến đầu thế kỷ 20"],
+        explanation: "Kinh tế chính trị tư sản cổ điển Anh hình thành và phát triển mạnh từ cuối thế kỷ XVIII đến nửa đầu thế kỷ XIX."
+      },
+      {
+        id: 13,
+        q: "W. Petty là người sáng lập ra trường phái nào?",
+        answer: "Kinh tế chính trị cổ điển Anh",
+        distractors: ["Chủ nghĩa trọng thương", "Chủ nghĩa trọng nông", "Kinh tế học hiện đại"],
+        explanation: "William Petty được coi là người đặt nền móng và sáng lập ra trường phái kinh tế chính trị tư sản cổ điển Anh."
+      },
+      {
+        id: 14,
+        q: "C. Mác đã đánh giá người sáng lập ra kinh tế chính trị cổ điển Anh là ai?",
+        answer: "W. Petty",
+        distractors: ["A. Smith", "D. Ricardo", "F. Quesnay"],
+        explanation: "C. Mác đánh giá rất cao W. Petty và coi ông là cha đẻ (người sáng lập) của kinh tế chính trị cổ điển Anh."
+      },
+      {
+        id: 15,
+        q: "Lý luận kinh tế chính trị của Mác được kế thừa và phát triển trực tiếp từ thành tựu của...?",
+        answer: "Kinh tế chính trị cổ điển Anh",
+        distractors: ["Chủ nghĩa trọng thương", "Chủ nghĩa trọng nông", "Chủ nghĩa xã hội không tưởng"],
+        explanation: "Kinh tế chính trị cổ điển Anh là nguồn gốc lý luận trực tiếp mà C. Mác đã kế thừa có phê phán để xây dựng học thuyết kinh tế của mình."
+      },
+      {
+        id: 16,
+        q: "Chọn đáp án đúng: Trong những nhà tư tưởng sau, ai là nhà kinh tế chính trị cổ điển Anh?",
+        answer: "David Ricardo",
+        distractors: ["François Quesnay", "Antoine de Montchrétien", "Thomas Mun"],
+        explanation: "David Ricardo (bộ đề gốc viết nhầm là “David Recacdo”) cùng với W. Petty và A. Smith là đại biểu xuất sắc của kinh tế chính trị cổ điển Anh."
+      },
+      {
+        id: 17,
+        q: "Lý luận kinh tế chính trị của C. Mác và Ph. Ăngghen được thể hiện tập trung và cô đọng nhất trong tác phẩm nào?",
+        answer: "Tư bản",
+        distractors: ["Tuyên ngôn của Đảng Cộng sản", "Hệ tư tưởng Đức", "Gia đình thần thánh"],
+        explanation: "Bộ “Tư bản” là tác phẩm đồ sộ, thể hiện tập trung và cô đọng nhất toàn bộ lý luận kinh tế chính trị của C. Mác và Ph. Ăngghen."
+      },
+      {
+        id: 18,
+        q: "Học thuyết nào giữ vị trí là “Hòn đá tảng” trong toàn bộ lý luận kinh tế của Mác?",
+        answer: "Học thuyết giá trị thặng dư",
+        distractors: ["Học thuyết giá trị", "Học thuyết tích lũy tư bản", "Học thuyết địa tô"],
+        explanation: "Học thuyết giá trị thặng dư vạch rõ bản chất bóc lột của chủ nghĩa tư bản và được khẳng định là “hòn đá tảng” trong lý luận kinh tế của Mác."
+      },
+      {
+        id: 19,
+        q: "Kinh tế chính trị Mác - Lênin bắt đầu phát triển vào thời gian nào?",
+        answer: "Từ giữa thế kỷ XIX",
+        distractors: ["Thế kỷ XVII", "Cuối thế kỷ XVIII", "Đầu thế kỷ XX"],
+        explanation: "Kinh tế chính trị Mác - Lênin ra đời và bắt đầu phát triển từ giữa thế kỷ XIX do C. Mác và Ph. Ăngghen sáng lập."
+      },
+      {
+        id: 20,
+        q: "Đối tượng nghiên cứu của chủ nghĩa trọng thương thuộc lĩnh vực nào?",
+        answer: "Lưu thông",
+        distractors: ["Sản xuất", "Nông nghiệp", "Tiêu dùng"],
+        explanation: "Chủ nghĩa trọng thương xác định đối tượng nghiên cứu chủ yếu nằm trong lĩnh vực lưu thông (đặc biệt là ngoại thương)."
+      },
+      {
+        id: 21,
+        q: "Chủ nghĩa trọng nông có đối tượng nghiên cứu thuộc lĩnh vực nào?",
+        answer: "Nông nghiệp",
+        distractors: ["Lưu thông", "Thương nghiệp", "Thủ công nghiệp"],
+        explanation: "Khác với trọng thương, chủ nghĩa trọng nông chuyển đối tượng nghiên cứu từ lưu thông sang lĩnh vực sản xuất nông nghiệp."
+      },
+      {
+        id: 22,
+        q: "Đối tượng nghiên cứu của Kinh tế chính trị cổ điển Anh là các quan hệ kinh tế trong lĩnh vực nào?",
+        answer: "Sản xuất",
+        distractors: ["Lưu thông", "Tiêu dùng", "Ngoại thương"],
+        explanation: "Kinh tế chính trị cổ điển Anh đi sâu nghiên cứu các quan hệ kinh tế ngay trong quá trình sản xuất tư bản chủ nghĩa."
+      },
+      {
+        id: 23,
+        q: "Chọn đáp án đúng: Trong những nhà tư tưởng sau, ai là nhà Kinh tế chính trị cổ điển Anh?",
+        answer: "A. Smith",
+        distractors: ["F. Quesnay", "A. de Montchrétien", "T. Mun"],
+        explanation: "Adam Smith (A. Smith) là một trong ba đại biểu tiêu biểu nhất của kinh tế chính trị cổ điển Anh."
+      },
+      {
+        id: 24,
+        isDuplicate: true,
+        q: "Đối tượng nghiên cứu của Kinh tế chính trị cổ điển Anh là các quan hệ kinh tế trong lĩnh vực nào?",
+        answer: "Sản xuất",
+        distractors: ["Thương mại", "Nông nghiệp", "Tiêu dùng"],
+        explanation: "Câu này trùng nội dung với câu 22 trong bộ đề gốc: kinh tế chính trị cổ điển Anh nghiên cứu lĩnh vực sản xuất."
+      },
+      {
+        id: 25,
+        q: "Đối tượng nghiên cứu của kinh tế chính trị Mác - Lênin là...",
+        answer: "Các quan hệ xã hội của sản xuất và trao đổi đặt trong mối liên hệ biện chứng với trình độ phát triển của lực lượng sản xuất và kiến trúc thượng tầng tương ứng với phương thức sản xuất nhất định",
+        distractors: [
+          "Chỉ nghiên cứu các yếu tố kỹ thuật của lực lượng sản xuất",
+          "Chỉ nghiên cứu hoạt động lưu thông và thương mại quốc tế",
+          "Chỉ nghiên cứu hành vi lựa chọn của người tiêu dùng cá nhân"
+        ],
+        explanation: "Kinh tế chính trị Mác - Lênin nghiên cứu các quan hệ xã hội của sản xuất và trao đổi trong sự liên hệ biện chứng với lực lượng sản xuất và kiến trúc thượng tầng."
+      },
+      {
+        id: 26,
+        q: "Mục đích nghiên cứu của Kinh tế chính trị Mác - Lênin là gì?",
+        answer: "Phát hiện ra các quy luật kinh tế chi phối các quan hệ giữa người với người trong sản xuất và trao đổi",
+        distractors: [
+          "Tìm ra công thức tối đa hóa lợi nhuận ngắn hạn cho doanh nghiệp",
+          "Thay thế hoàn toàn các quy luật kinh tế khách quan bằng mệnh lệnh hành chính",
+          "Nghiên cứu quy trình kỹ thuật sản xuất hàng hóa công nghiệp"
+        ],
+        explanation: "Mục đích cao nhất là phát hiện ra các quy luật kinh tế khách quan chi phối quan hệ giữa người với người trong sản xuất và trao đổi."
+      },
+      {
+        id: 27,
+        q: "Kinh tế chính trị Mác - Lênin có nhiệm vụ nghiên cứu là...",
+        answer: "Tìm ra các quy luật kinh tế và sự tác động của nó nhằm ứng dụng một cách có hiệu quả trong thực tiễn",
+        distractors: [
+          "Chỉ liệt kê số liệu thống kê kinh tế qua từng thời kỳ lịch sử",
+          "Xây dựng quy trình quản trị nhân sự cho từng loại hình doanh nghiệp",
+          "Ban hành trực tiếp các văn bản pháp luật về thuế và ngân sách"
+        ],
+        explanation: "Việc tìm ra quy luật và cơ chế tác động của chúng giúp con người vận dụng hiệu quả để thúc đẩy phát triển kinh tế - xã hội."
+      },
+      {
+        id: 28,
+        q: "Quy luật kinh tế là...?",
+        answer: "Những mối liên hệ phản ánh bản chất, khách quan, lặp lại của các hiện tượng và quá trình kinh tế",
+        distractors: [
+          "Các quy định pháp lý do nhà nước ban hành để điều tiết thị trường",
+          "Những ý tưởng chủ quan của các nhà hoạch định chính sách kinh tế",
+          "Các hiện tượng ngẫu nhiên xảy ra nhất thời trong lưu thông hàng hóa"
+        ],
+        explanation: "Quy luật kinh tế mang tính bản chất, khách quan và lặp đi lặp lại trong các hiện tượng và quá trình kinh tế."
+      },
+      {
+        id: 29,
+        q: "Điền từ vào chỗ trống: [...] tồn tại khách quan, không phụ thuộc vào ý chí của con người, con người không thể thủ tiêu [...] nhưng có thể nhận thức và vận dụng để phục vụ cho lợi ích của mình.",
+        answer: "Quy luật kinh tế ... quy luật kinh tế",
+        distractors: [
+          "Chính sách kinh tế ... chính sách kinh tế",
+          "Chính sách kinh tế ... quy luật kinh tế",
+          "Quy luật kinh tế ... chính sách kinh tế"
+        ],
+        explanation: "Quy luật kinh tế tồn tại khách quan nên con người không thể thủ tiêu nó, mà chỉ có thể nhận thức và vận dụng phù hợp."
+      },
+      {
+        id: 30,
+        q: "Điền từ vào chỗ trống: Chính sách kinh tế là sản phẩm chủ quan của con người được hình thành trên cơ sở vận dụng các [...].",
+        answer: "Quy luật kinh tế",
+        distractors: ["Quy luật tự nhiên", "Chính sách xã hội", "Tập quán thương mại"],
+        explanation: "Chính sách kinh tế do con người (Nhà nước) xây dựng nên mang tính chủ quan, nhưng muốn hiệu quả phải dựa trên việc vận dụng đúng các quy luật kinh tế."
+      },
+      {
+        id: 31,
+        q: "Chọn phương án đúng nhất: Kinh tế chính trị Mác - Lênin có các chức năng nào?",
+        answer: "Nhận thức, thực tiễn, tư tưởng, phương pháp luận",
+        distractors: [
+          "Nhận thức, quản lý, phân phối, dự báo",
+          "Giáo dục, thực tiễn, thương mại, pháp lý",
+          "Lý luận, kỹ thuật, tư tưởng, thống kê"
+        ],
+        explanation: "Bốn chức năng cơ bản của kinh tế chính trị Mác - Lênin là: chức năng nhận thức, chức năng thực tiễn, chức năng tư tưởng và chức năng phương pháp luận."
+      },
+      {
+        id: 32,
+        q: "Phương pháp quan trọng nhất trong nghiên cứu kinh tế chính trị Mác - Lênin là?",
+        answer: "Trừu tượng hóa khoa học",
+        distractors: ["Thực nghiệm trong phòng thí nghiệm", "Phân tích thống kê toán học", "Điều tra xã hội học"],
+        explanation: "Do không thể dùng kính hiển vi hay phòng thí nghiệm hóa học trong kinh tế, phương pháp trừu tượng hóa khoa học là phương pháp đặc thù và quan trọng nhất."
+      },
+      {
+        id: 33,
+        q: "Phương pháp trừu tượng hóa khoa học trong nghiên cứu kinh tế chính trị Mác - Lênin đòi hỏi?",
+        answer: "Gạt bỏ các yếu tố ngẫu nhiên tạm thời gián tiếp trên cơ sở đó tách ra được những dấu hiệu điển hình bền vững ổn định trực tiếp của đối tượng nghiên cứu",
+        distractors: [
+          "Giữ nguyên mọi chi tiết ngẫu nhiên, tạm thời khi quan sát hiện tượng",
+          "Chỉ dùng số liệu thực nghiệm và không cần khái quát lý luận",
+          "Nghiên cứu tách rời hoàn toàn khỏi điều kiện lịch sử cụ thể"
+        ],
+        explanation: "Trừu tượng hóa khoa học là cách gạt bỏ những yếu tố ngẫu nhiên, tạm thời để nắm bắt đúng bản chất bền vững, ổn định của hiện tượng kinh tế."
+      },
+      {
+        id: 34,
+        q: "Điền từ vào chỗ trống: [...] là sản phẩm chủ quan của con người được hình thành trên cơ sở vận dụng các quy luật kinh tế.",
+        answer: "Chính sách kinh tế",
+        distractors: ["Quy luật kinh tế", "Phương thức sản xuất", "Lực lượng sản xuất"],
+        explanation: "Chính sách kinh tế là sản phẩm chủ quan của con người, được ban hành trên cơ sở nhận thức và vận dụng các quy luật kinh tế khách quan."
+      }
+    ];
+
+    /**
+     * CẤU HÌNH & TRẠNG THÁI ỨNG DỤNG
+     */
+    const STORAGE_KEY = 'bb_ktct_ch1_34_session_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const state = {
+      mode: 'practice',        // 'practice' | 'exam'
+      shuffleQ: false,
+      shuffleA: true,
+      dedupe: false,           // false = 34 câu, true = 32 câu
+      questions: [],           // [{ id, q, answer, options: string[], explanation, isDuplicate }]
+      currentIndex: 0,
+      answers: {},             // { [questionId]: selectedText }
+      flagged: new Set(),      // Set<number>
+      timerSeconds: 0,
+      timerInterval: null,
+      reviewFilter: 'all',     // 'all' | 'wrong' | 'correct'
+      confirmCallback: null
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+      const s = (totalSeconds % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    /* ---------- CẬP NHẬT SỐ CÂU ĐỘNG (34 / 32) ---------- */
+    function getActiveCount() {
+      return state.dedupe
+        ? RAW_QUESTIONS.filter(item => !item.isDuplicate).length
+        : RAW_QUESTIONS.length;
+    }
+
+    function updateDynamicCounts() {
+      const count = getActiveCount();
+      $('brand-sub').textContent = `Chương I · ${count} câu trắc nghiệm`;
+      $('start-desc').textContent = `Bộ ${count} câu hỏi trắc nghiệm bám sát giáo trình Chương I. Chọn chế độ học phù hợp và bắt đầu làm bài ngay.`;
+    }
+
+    /* ---------- LƯU & KHÔI PHỤC TIẾN ĐỘ (localStorage an toàn) ---------- */
+    function saveProgress() {
+      try {
+        if (!state.questions || state.questions.length === 0) return;
+        const payload = {
+          mode: state.mode,
+          shuffleQ: state.shuffleQ,
+          shuffleA: state.shuffleA,
+          dedupe: state.dedupe,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          flagged: Array.from(state.flagged),
+          timerSeconds: state.timerSeconds,
+          order: state.questions.map(q => ({
+            id: q.id,
+            options: q.options
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Bỏ qua lỗi trong môi trường sandbox hoặc chế độ ẩn danh
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function clearProgress() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // Bỏ qua lỗi
+      }
+    }
+
+    function updateResumeBanner() {
+      const saved = loadProgress();
+      const banner = $('resume-banner');
+      if (saved && Array.isArray(saved.order) && saved.order.length > 0) {
+        const doneCount = Object.keys(saved.answers || {}).length;
+        const total = saved.order.length;
+        const modeTxt = saved.mode === 'exam' ? 'Thi thử' : 'Luyện tập';
+        $('resume-title').textContent = `Phát hiện bài làm đang dở (đã làm ${doneCount}/${total} câu)`;
+        $('resume-meta').textContent = `Chế độ: ${modeTxt} · Đang ở câu ${(saved.currentIndex || 0) + 1}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function resumeSession() {
+      const saved = loadProgress();
+      if (!saved || !Array.isArray(saved.order)) return;
+
+      const byId = new Map(RAW_QUESTIONS.map(item => [item.id, item]));
+      const rebuilt = [];
+
+      for (const entry of saved.order) {
+        const src = byId.get(entry.id);
+        if (!src) continue;
+        const opts = Array.isArray(entry.options) && entry.options.length === 4
+          ? entry.options
+          : [src.answer, ...src.distractors];
+        rebuilt.push({ ...src, options: opts });
+      }
+
+      if (rebuilt.length === 0) {
+        clearProgress();
+        updateResumeBanner();
+        return;
+      }
+
+      state.mode = saved.mode === 'exam' ? 'exam' : 'practice';
+      state.shuffleQ = Boolean(saved.shuffleQ);
+      state.shuffleA = Boolean(saved.shuffleA);
+      state.dedupe = Boolean(saved.dedupe);
+      $('opt-shuffle-q').checked = state.shuffleQ;
+      $('opt-shuffle-a').checked = state.shuffleA;
+      $('opt-dedupe').checked = state.dedupe;
+      updateDynamicCounts();
+
+      state.questions = rebuilt;
+      state.currentIndex = Math.min(Math.max(0, saved.currentIndex || 0), rebuilt.length - 1);
+      state.answers = saved.answers || {};
+      state.flagged = new Set(saved.flagged || []);
+      state.timerSeconds = saved.timerSeconds || 0;
+
+      applyQuizHeader();
+      if (state.mode === 'exam') {
+        startTimer(state.timerSeconds);
+      } else {
+        stopTimer();
+      }
+      showScreen('quiz');
+      renderCurrentQuestion();
+    }
+
+    /* ---------- HỘP THOẠI XÁC NHẬN TÙY CHỈNH ---------- */
+    function showConfirm(title, desc, onOk) {
+      $('confirm-title').textContent = title;
+      $('confirm-desc').textContent = desc;
+      state.confirmCallback = onOk;
+      $('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      $('confirm-modal').classList.add('hidden');
+      state.confirmCallback = null;
+    }
+
+    /* ---------- CHUYỂN MÀN HÌNH ---------- */
+    function showScreen(name) {
+      ['screen-start', 'screen-quiz', 'screen-result'].forEach(id => {
+        $(id).classList.add('hidden');
+      });
+      $(`screen-${name}`).classList.remove('hidden');
+
+      const inQuiz = name === 'quiz';
+      $('header-center').style.display = inQuiz ? 'flex' : 'none';
+      $('header-actions').style.display = inQuiz ? 'flex' : 'none';
+      $('progress-wrapper').classList.toggle('hidden', !inQuiz);
+
+      if (name === 'start') {
+        updateDynamicCounts();
+        updateResumeBanner();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- ĐỒNG HỒ BẤM GIỜ ---------- */
+    function startTimer(initialSec = 0) {
+      stopTimer();
+      state.timerSeconds = initialSec;
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        updateTimerUI();
+        if (state.timerSeconds % 5 === 0) saveProgress();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const text = formatTime(state.timerSeconds);
+      $('timer-text').textContent = text;
+      $('timer-text-mobile').textContent = text;
+    }
+
+    function applyQuizHeader() {
+      const modeText = state.mode === 'practice' ? 'Chế độ: Luyện tập' : 'Chế độ: Thi thử';
+      $('mode-badge').textContent = modeText;
+      $('mode-badge-mobile').textContent = modeText;
+      const isExam = state.mode === 'exam';
+      $('timer-display').classList.toggle('hidden', !isExam);
+      $('timer-display-mobile').classList.toggle('hidden', !isExam);
+    }
+
+    /* ---------- KHỞI TẠO PHIÊN LÀM BÀI ---------- */
+    function startSession(questionPool = null) {
+      clearProgress();
+      state.shuffleQ = $('opt-shuffle-q').checked;
+      state.shuffleA = $('opt-shuffle-a').checked;
+      state.dedupe = $('opt-dedupe').checked;
+
+      let base;
+      if (questionPool) {
+        base = [...questionPool];
+      } else {
+        base = state.dedupe
+          ? RAW_QUESTIONS.filter(item => !item.isDuplicate)
+          : [...RAW_QUESTIONS];
+      }
+
+      const ordered = state.shuffleQ ? shuffleArray(base) : base;
+
+      state.questions = ordered.map(item => {
+        const allOptions = [item.answer, ...item.distractors];
+        const options = state.shuffleA ? shuffleArray(allOptions) : allOptions;
+        return { ...item, options };
+      });
+
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged.clear();
+
+      applyQuizHeader();
+      if (state.mode === 'exam') {
+        startTimer(0);
+      } else {
+        stopTimer();
+      }
+
+      saveProgress();
+      showScreen('quiz');
+      renderCurrentQuestion();
+    }
+
+    /* ---------- HIỂN THỊ CÂU HỎI ---------- */
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const selected = state.answers[q.id];
+      const isFlagged = state.flagged.has(q.id);
+      const isPracticeAnswered = state.mode === 'practice' && selected !== undefined;
+
+      // Hiệu ứng mượt khi chuyển câu
+      const card = $('question-card');
+      card.classList.remove('animate-question');
+      void card.offsetWidth;
+      card.classList.add('animate-question');
+
+      // Số câu & nội dung
+      $('question-number').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+      $('palette-btn-label').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+      $('question-text').textContent = q.q;
+
+      // Thanh tiến độ
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      $('progress-bar').style.width = `${pct}%`;
+
+      // Trạng thái câu hỏi
+      const pill = $('question-status-pill');
+      if (isPracticeAnswered) {
+        if (selected === q.answer) {
+          pill.textContent = 'Trả lời đúng';
+          pill.className = 'status-pill correct';
+        } else {
+          pill.textContent = 'Chưa chính xác';
+          pill.className = 'status-pill wrong';
+        }
+      } else if (selected !== undefined) {
+        pill.textContent = 'Đã chọn đáp án';
+        pill.className = 'status-pill selected';
+      } else {
+        pill.textContent = 'Chưa trả lời';
+        pill.className = 'status-pill';
+      }
+
+      // Nút đánh dấu xem lại
+      const flagBtn = $('btn-flag');
+      const flagIcon = $('flag-icon');
+      const flagText = $('flag-text');
+      if (isFlagged) {
+        flagBtn.classList.add('flagged');
+        flagIcon.setAttribute('fill', 'currentColor');
+        flagText.textContent = 'Đã đánh dấu';
+      } else {
+        flagBtn.classList.remove('flagged');
+        flagIcon.setAttribute('fill', 'none');
+        flagText.textContent = 'Đánh dấu xem lại';
+      }
+
+      // Danh sách 4 đáp án A, B, C, D (dùng textContent an toàn)
+      const list = $('options-list');
+      list.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = selected === optText;
+        const isCorrect = optText === q.answer;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+
+        let rightText = '';
+        if (isPracticeAnswered) {
+          if (isCorrect) {
+            btn.classList.add('correct');
+            rightText = '✓';
+          } else if (isSelected && !isCorrect) {
+            btn.classList.add('wrong');
+            rightText = '✕';
+          } else {
+            btn.classList.add('dimmed');
+          }
+        } else if (isSelected) {
+          btn.classList.add('selected');
+        }
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'option-letter';
+        letterSpan.textContent = LETTERS[idx] || String(idx + 1);
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'option-text';
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        if (rightText) {
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'option-icon';
+          iconSpan.textContent = rightText;
+          btn.appendChild(iconSpan);
+        }
+
+        btn.addEventListener('click', () => selectOption(optText));
+        list.appendChild(btn);
+      });
+
+      // Hộp giải thích (chế độ Luyện tập)
+      const expBox = $('explanation-box');
+      if (isPracticeAnswered) {
+        const ok = selected === q.answer;
+        expBox.classList.remove('hidden', 'is-correct', 'is-wrong');
+        expBox.classList.add(ok ? 'is-correct' : 'is-wrong');
+        $('explanation-title').textContent = ok
+          ? 'Chính xác!'
+          : `Chưa chính xác. Đáp án đúng là: ${q.answer}`;
+        $('explanation-text').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      $('btn-prev').disabled = state.currentIndex === 0;
+      $('btn-next').disabled = state.currentIndex === total - 1;
+    }
+
+    function selectOption(optText) {
+      const q = state.questions[state.currentIndex];
+      state.answers[q.id] = optText;
+      saveProgress();
+      renderCurrentQuestion();
+    }
+
+    /* ---------- MODAL BẢNG ĐIỀU HƯỚNG CÂU HỎI ---------- */
+    function openPalette() {
+      const grid = $('palette-grid');
+      grid.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const selected = state.answers[q.id];
+        const isFlagged = state.flagged.has(q.id);
+        const isCurrent = idx === state.currentIndex;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pal-btn';
+        btn.title = `Câu ${idx + 1}`;
+
+        if (selected !== undefined) {
+          if (state.mode === 'practice') {
+            btn.classList.add(selected === q.answer ? 'correct' : 'wrong');
+          } else {
+            btn.classList.add('done');
+          }
+        }
+        if (isFlagged && !(state.mode === 'practice' && selected !== undefined)) {
+          btn.classList.remove('done');
+          btn.classList.add('flag');
+        }
+        if (isCurrent) {
+          btn.classList.add('current');
+        }
+
+        btn.textContent = String(idx + 1);
+        if (isFlagged && selected !== undefined && state.mode === 'practice') {
+          const dot = document.createElement('span');
+          dot.className = 'pal-dot';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          saveProgress();
+          closePalette();
+          renderCurrentQuestion();
+        });
+        grid.appendChild(btn);
+      });
+
+      const done = Object.keys(state.answers).length;
+      $('palette-summary').textContent = `Đã làm: ${done} / ${state.questions.length} câu · Đánh dấu: ${state.flagged.size}`;
+      $('palette-modal').classList.remove('hidden');
+    }
+
+    function closePalette() {
+      $('palette-modal').classList.add('hidden');
+    }
+
+    /* ---------- NỘP BÀI & TỔNG KẾT ĐIỂM ---------- */
+    function requestSubmit() {
+      const done = Object.keys(state.answers).length;
+      const total = state.questions.length;
+      const remaining = total - done;
+      const desc = remaining > 0
+        ? `Bạn còn ${remaining} câu chưa trả lời. Bạn có chắc muốn nộp bài để xem điểm ngay bây giờ?`
+        : `Bạn đã trả lời đủ ${total}/${total} câu. Nhấn xác nhận để xem kết quả chi tiết.`;
+      showConfirm('Nộp bài & xem kết quả?', desc, finishQuiz);
+    }
+
+    function finishQuiz() {
+      closePalette();
+      stopTimer();
+      clearProgress();
+
+      const total = state.questions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skip = 0;
+
+      state.questions.forEach(q => {
+        const sel = state.answers[q.id];
+        if (sel === undefined) skip++;
+        else if (sel === q.answer) correct++;
+        else wrong++;
+      });
+
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+
+      $('result-percent').textContent = `${percent}%`;
+      $('result-score10').textContent = `${score10} / 10`;
+      $('result-correct').textContent = String(correct);
+      $('result-wrong').textContent = String(wrong);
+      $('result-skip').textContent = String(skip);
+
+      if (state.mode === 'exam') {
+        $('result-time-row').classList.remove('hidden');
+        $('result-time').textContent = formatTime(state.timerSeconds);
+      } else {
+        $('result-time-row').classList.add('hidden');
+      }
+
+      if (percent >= 80) {
+        $('result-subtitle').textContent = `Xuất sắc! Bạn đúng ${correct}/${total} câu.`;
+      } else if (percent >= 50) {
+        $('result-subtitle').textContent = `Khá tốt! Bạn đúng ${correct}/${total} câu, ôn thêm các câu sai nhé.`;
+      } else {
+        $('result-subtitle').textContent = `Bạn đúng ${correct}/${total} câu. Hãy luyện lại để nhớ chắc kiến thức.`;
+      }
+
+      $('btn-retry-wrong').classList.toggle('hidden', wrong + skip === 0);
+
+      state.reviewFilter = 'all';
+      updateFilterButtons();
+      renderReviewList();
+      showScreen('result');
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.review-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.reviewFilter);
+      });
+    }
+
+    function renderReviewList() {
+      const container = $('review-list');
+      container.innerHTML = '';
+
+      const filtered = state.questions.filter(q => {
+        const sel = state.answers[q.id];
+        const isCorrect = sel === q.answer;
+        if (state.reviewFilter === 'correct') return isCorrect;
+        if (state.reviewFilter === 'wrong') return !isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.padding = '32px';
+        empty.style.textAlign = 'center';
+        empty.style.fontSize = '14px';
+        empty.style.color = '#64748b';
+        empty.textContent = 'Không có câu hỏi nào trong mục này.';
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(q => {
+        const realIdx = state.questions.indexOf(q) + 1;
+        const sel = state.answers[q.id];
+        const isSkip = sel === undefined;
+        const isCorrect = sel === q.answer;
+
+        const item = document.createElement('div');
+        item.className = 'review-item';
+
+        const top = document.createElement('div');
+        top.className = 'review-item-top';
+
+        const qTitle = document.createElement('div');
+        qTitle.className = 'review-q';
+        const numSpan = document.createElement('span');
+        numSpan.textContent = `Câu ${realIdx}:`;
+        qTitle.appendChild(numSpan);
+        qTitle.appendChild(document.createTextNode(' ' + q.q));
+
+        const badge = document.createElement('span');
+        if (isSkip) {
+          badge.className = 'badge skip';
+          badge.textContent = 'Bỏ qua';
+        } else if (isCorrect) {
+          badge.className = 'badge correct';
+          badge.textContent = 'Đúng';
+        } else {
+          badge.className = 'badge wrong';
+          badge.textContent = 'Sai';
+        }
+
+        top.appendChild(qTitle);
+        top.appendChild(badge);
+        item.appendChild(top);
+
+        const ansDiv = document.createElement('div');
+        ansDiv.className = 'review-ans';
+        if (!isSkip && !isCorrect) {
+          const w = document.createElement('div');
+          w.className = 'ans-wrong';
+          const b = document.createElement('strong');
+          b.textContent = 'Bạn chọn: ';
+          w.appendChild(b);
+          w.appendChild(document.createTextNode(sel));
+          ansDiv.appendChild(w);
+        }
+        const c = document.createElement('div');
+        c.className = 'ans-correct';
+        const bc = document.createElement('strong');
+        bc.textContent = 'Đáp án đúng: ';
+        c.appendChild(bc);
+        c.appendChild(document.createTextNode(q.answer));
+        ansDiv.appendChild(c);
+        item.appendChild(ansDiv);
+
+        const expDiv = document.createElement('div');
+        expDiv.className = 'review-exp';
+        const be = document.createElement('strong');
+        be.textContent = 'Giải thích: ';
+        expDiv.appendChild(be);
+        expDiv.appendChild(document.createTextNode(q.explanation));
+        item.appendChild(expDiv);
+
+        container.appendChild(item);
+      });
+    }
+
+    /* ---------- GẮN SỰ KIỆN ---------- */
+    function initEvents() {
+      // Chọn thẻ chế độ
+      document.querySelectorAll('.mode-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.mode = card.dataset.mode;
+          document.querySelectorAll('.mode-card').forEach(c => {
+            c.classList.toggle('active', c.dataset.mode === state.mode);
+          });
+        });
+      });
+
+      // Checkbox lọc câu trùng 34 <-> 32
+      $('opt-dedupe').addEventListener('change', () => {
+        state.dedupe = $('opt-dedupe').checked;
+        updateDynamicCounts();
+      });
+
+      // Nút Bắt đầu & khôi phục bản lưu
+      $('btn-start').addEventListener('click', () => startSession());
+      $('btn-resume').addEventListener('click', resumeSession);
+      $('btn-discard-save').addEventListener('click', () => {
+        clearProgress();
+        updateResumeBanner();
+      });
+
+      // Nút về trang chủ trên header
+      $('btn-home').addEventListener('click', () => {
+        if (!$('screen-quiz').classList.contains('hidden')) {
+          showConfirm(
+            'Quay về màn hình chính?',
+            'Tiến trình bài làm của bạn đã được tự động lưu trên trình duyệt để có thể tiếp tục bất cứ lúc nào.',
+            () => {
+              saveProgress();
+              stopTimer();
+              showScreen('start');
+            }
+          );
+        } else {
+          stopTimer();
+          showScreen('start');
+        }
+      });
+
+      // Điều hướng câu hỏi
+      $('btn-prev').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveProgress();
+          renderCurrentQuestion();
+        }
+      });
+
+      $('btn-next').addEventListener('click', () => {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          saveProgress();
+          renderCurrentQuestion();
+        }
+      });
+
+      // Đánh dấu xem lại
+      $('btn-flag').addEventListener('click', () => {
+        const q = state.questions[state.currentIndex];
+        if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+        else state.flagged.add(q.id);
+        saveProgress();
+        renderCurrentQuestion();
+      });
+
+      // Modal Bảng điều hướng câu hỏi
+      $('btn-open-palette').addEventListener('click', openPalette);
+      $('btn-close-palette').addEventListener('click', closePalette);
+      $('palette-modal').addEventListener('click', e => {
+        if (e.target === $('palette-modal')) closePalette();
+      });
+
+      // Nộp bài
+      $('btn-submit-top').addEventListener('click', requestSubmit);
+      $('btn-submit-palette').addEventListener('click', requestSubmit);
+
+      // Modal Xác nhận
+      $('confirm-cancel').addEventListener('click', closeConfirm);
+      $('confirm-ok').addEventListener('click', () => {
+        const cb = state.confirmCallback;
+        closeConfirm();
+        if (typeof cb === 'function') cb();
+      });
+      $('confirm-modal').addEventListener('click', e => {
+        if (e.target === $('confirm-modal')) closeConfirm();
+      });
+
+      // Màn hình kết quả
+      $('btn-retry-all').addEventListener('click', () => startSession());
+      $('btn-retry-wrong').addEventListener('click', () => {
+        const wrongPool = state.questions.filter(q => state.answers[q.id] !== q.answer);
+        if (wrongPool.length > 0) startSession(wrongPool);
+      });
+      $('btn-back-home').addEventListener('click', () => showScreen('start'));
+
+      document.querySelectorAll('.review-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.reviewFilter = btn.dataset.filter;
+          updateFilterButtons();
+          renderReviewList();
+        });
+      });
+
+      // Phím tắt tiện lợi: ← / →, 1-4, A-D, F, Esc
+      document.addEventListener('keydown', e => {
+        if ($('screen-quiz').classList.contains('hidden')) return;
+        const palOpen = !$('palette-modal').classList.contains('hidden');
+        const cfOpen = !$('confirm-modal').classList.contains('hidden');
+
+        if (palOpen || cfOpen) {
+          if (e.key === 'Escape') {
+            closePalette();
+            closeConfirm();
+          }
+          return;
+        }
+
+        const key = e.key.toLowerCase();
+        if (e.key === 'ArrowRight' && state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          saveProgress();
+          renderCurrentQuestion();
+        } else if (e.key === 'ArrowLeft' && state.currentIndex > 0) {
+          state.currentIndex--;
+          saveProgress();
+          renderCurrentQuestion();
+        } else if (['1', '2', '3', '4'].includes(key)) {
+          const idx = parseInt(key, 10) - 1;
+          const q = state.questions[state.currentIndex];
+          if (q && q.options[idx] !== undefined) selectOption(q.options[idx]);
+        } else if (['a', 'b', 'c', 'd'].includes(key)) {
+          const idx = ['a', 'b', 'c', 'd'].indexOf(key);
+          const q = state.questions[state.currentIndex];
+          if (q && q.options[idx] !== undefined) selectOption(q.options[idx]);
+        } else if (key === 'f') {
+          $('btn-flag').click();
+        }
+      });
+
+      updateDynamicCounts();
+      updateResumeBanner();
+    }
+
+    initEvents();
+  </script>
+</body>
+</html>
